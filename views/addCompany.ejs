@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= locals.title %></title>
+</head>
+<body>
+  
+  <%- include("partials/navigationTop") %>
+
+  <%- include("partials/navigationForm") %>
+
+  <div>
+    <form action="/add-new/company">
+      <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+      </div>
+      <div>
+        <label for="year">Year founded:</label>
+        <input type="date">
+      </div>
+      <div>
+        <label for="country">Country:</label>
+        <select name="country" id="country">
+          <option value="" selected>-- Select a country --</option>
+        </select>
+      </div>
+      <div>
+        <label for="info">Company info:</label>
+        <textarea name="info" id="info"></textarea>
+      </div>
+      <div>
+        <label for="website">Company website:</label>
+        <input type="url">
+      </div>
+      <div>
+        <label for="image">Company logo:</label>
+        <input type="file">
+      </div>
+    </form>
+  </div>
+
+  <%- include("partials/footer") %>
+
+</body>
+</html>
