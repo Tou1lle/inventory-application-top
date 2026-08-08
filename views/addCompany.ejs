@@ -16,11 +16,11 @@
     <form action="/add-new/company">
       <div>
         <label for="name">Name:</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" required>
       </div>
       <div>
         <label for="year">Year founded:</label>
-        <input type="date">
+        <input type="date" name="year" id="year">
       </div>
       <div>
         <label for="country">Country:</label>
@@ -34,11 +34,26 @@
       </div>
       <div>
         <label for="website">Company website:</label>
-        <input type="url">
+        <input type="url" name="website" id="website">
+      </div>
+      <div>
+        <div>
+          <label for="developer">Is Developer:</label>
+          <input type="hidden" value="0" name="developer">
+          <input type="checkbox" value="1" name="developer" id="developer" checked>
+        </div>
+        <div>
+          <label for="publisher">Is Publisher:</label>
+          <input type="hidden" value="0" name="publisher">
+          <input type="checkbox" value="1" name="publisher" id="publisher" checked>
+        </div>
       </div>
       <div>
         <label for="image">Company logo:</label>
-        <input type="file">
+        <input type="file" name="image" id="image">
+      </div>
+      <div>
+        <button type="submit">Create</button>
       </div>
     </form>
   </div>
