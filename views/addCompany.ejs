@@ -13,7 +13,7 @@
   <%- include("partials/navigationForm") %>
 
   <div>
-    <form action="/add-new/company">
+    <form action="/add-new/company" method="post">
       <div>
         <label for="name">Name:</label>
         <input type="text" id="name" name="name" required>
@@ -39,13 +39,11 @@
       <div>
         <div>
           <label for="developer">Is Developer:</label>
-          <input type="hidden" value="0" name="developer">
-          <input type="checkbox" value="1" name="developer" id="developer" checked>
+          <input type="checkbox" name="developer" id="developer" checked>
         </div>
         <div>
           <label for="publisher">Is Publisher:</label>
-          <input type="hidden" value="0" name="publisher">
-          <input type="checkbox" value="1" name="publisher" id="publisher" checked>
+          <input type="checkbox" name="publisher" id="publisher" checked>
         </div>
       </div>
       <div>
