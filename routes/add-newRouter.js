@@ -4,7 +4,7 @@ const controller = require("./../controllers/add-newController");
 
 router.get("/company", controller.addNewCompanyGet);
 
-router.post("/company", controller.addNewCompanyPost)
+router.post("/company", controller.addNewCompanyPostArr)
 
 router.get("/game", controller.addNewGameGet);
 

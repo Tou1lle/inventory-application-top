@@ -1,10 +1,31 @@
 const countries = require("./utils/countries");
+const { body, validationResult, matchedData } = require("express-validator");
+
+const validateCompany = [
+  body("name").trim()
+    .notEmpty().withMessage("Name can not be empty."),
+  body("website").trim()
+    .optional({ checkFalsy: true })
+    .isURL().withMessage("Enter a valid url.")
+]
 
 function addNewCompanyGet(req, res) {
   res.render("addCompany", { title: "Add New Company" })
 }
 
+const addNewCompanyPostArr = [
+  validateCompany,
+  addNewCompanyPost
+]
+
 function addNewCompanyPost(req, res) {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).render("addCompany", { 
+      title: "Add New Company",
+      errors: errors.array()
+     })
+  }
   const name = req.body.name;
   const info = req.body.info || null;
   const website = req.body.website || null;
@@ -32,5 +53,5 @@ function addNewGameGet(req, res) {
 module.exports = {
   addNewCompanyGet,
   addNewGameGet,
-  addNewCompanyPost
+  addNewCompanyPostArr
 }

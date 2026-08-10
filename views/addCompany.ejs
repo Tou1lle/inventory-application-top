@@ -13,6 +13,13 @@
   <%- include("partials/navigationForm") %>
 
   <div>
+    <% if (locals.errors) { %>
+      <ul>
+        <% errors.forEach(error => { %>
+          <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    <% } %>
     <form action="/add-new/company" method="post">
       <div>
         <label for="name">Name:</label>
