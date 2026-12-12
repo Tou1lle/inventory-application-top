@@ -1,3 +1,28 @@
 <form method="post">
+  <div>
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name">
+  </div>
+  <div>
+    <label for="date">Release date:</label>
+    <input type="date" id="date" name="date">
+  </div>
+  <div>
+    <label for="description">About the game:</label>
+    <textarea name="description" id="description" maxlength="255"></textarea>
+  </div>
+  <div>
+    <label for="img">Image file:</label>
+    <input type="file" id="img" name="img">
+  </div>
+  <div>
+    <label for="devCompany">Developer of the Game:</label>
+    <select name="devCompany" id="devCompany">
+      <option value="0">---- Select a company ----</option>
+      <% locals.devCompanies.forEach(company => { %>
+        <option value="<%= company.id %>"><%= company.name %></option>
+      <% }) %>
+    </select>
+  </div>
   <button>Submit</button>
 </form>

@@ -15,8 +15,9 @@
       </div>
     </div>
     <div>
+      <h1><%= locals.title %></h1>
       <% if (locals.formType === 'game') { %>
-        <%- include("partials/addNewGameForm") %>
+        <%- include("partials/addNewGameForm", { devCompanies: locals.devCompanies }) %>
       <% } else { %>
         <%- include("partials/addNewCompanyForm") %>
       <% } %>
